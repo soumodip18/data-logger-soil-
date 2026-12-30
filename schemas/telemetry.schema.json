@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SoilTelemetryPayload",
+  "type": "object",
+  "required": ["time", "polygon_id", "source"],
+  "properties": {
+    "time": { "type": "string", "format": "date-time" },
+    "polygon_id": { "type": "string", "format": "uuid" },
+    "node_id": { "type": ["string", "null"], "format": "uuid" },
+    "ph": { "type": "number", "minimum": 0, "maximum": 14 },
+    "ec_ds_m": { "type": "number", "minimum": 0 },
+    "moisture_pct": { "type": "number", "minimum": 0, "maximum": 100 },
+    "temp_c": { "type": "number", "minimum": -40, "maximum": 85 },
+    "n_mg_kg": { "type": "number", "minimum": 0 },
+    "p_mg_kg": { "type": "number", "minimum": 0 },
+    "k_mg_kg": { "type": "number", "minimum": 0 },
+    "soc_pct": { "type": "number", "minimum": 0, "maximum": 100 },
+    "bulk_density_g_cm3": { "type": "number", "minimum": 0.1, "maximum": 2.65 },
+    "coarse_frag_pct": { "type": "number", "minimum": 0, "maximum": 100 },
+    "source": { "type": "string", "enum": ["sensor", "lab", "manual"] }
+  }
+}
